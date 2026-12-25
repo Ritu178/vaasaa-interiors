@@ -1,11 +1,21 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-// Lets a visitor with a mouse or stylus draw on the first screen with a red pen.
-// Finger touches are ignored, so scrolling on phones still works.
+// Lets a visitor draw on the first screen with a red pen.
+// A mouse or stylus can draw at any time. A finger draws only after tapping the pen button,
+// because a finger drag normally scrolls the page.
 export default function Scribble() {
   const ref = useRef(null);
   const [used, setUsed] = useState(false);
+  const [fingerOn, setFingerOn] = useState(false);
+  const finger = useRef(false); // the same value, readable inside the event handlers
+
+  const toggleFinger = () => {
+    finger.current = !fingerOn;
+    // "none" stops the page from scrolling while the finger is drawing
+    ref.current.parentElement.style.touchAction = fingerOn ? "" : "none";
+    setFingerOn(!fingerOn);
+  };
 
   useEffect(() => {
     const canvas = ref.current;
@@ -14,6 +24,8 @@ export default function Scribble() {
     let drawing = false;
 
     const fit = () => {
+      // Phones fire "resize" when the address bar hides. Do not wipe the drawing for that.
+      if (canvas.width === sheet.clientWidth && canvas.height === sheet.clientHeight) return;
       canvas.width = sheet.clientWidth;
       canvas.height = sheet.clientHeight;
       setUsed(false);
@@ -23,7 +35,7 @@ export default function Scribble() {
       return [e.clientX - box.left, e.clientY - box.top];
     };
     const down = (e) => {
-      if (e.pointerType === "touch" || e.button !== 0 || e.target.closest("a, button")) return;
+      if ((e.pointerType === "touch" && !finger.current) || e.button !== 0 || e.target.closest("a, button")) return;
       e.preventDefault(); // stops text getting selected while drawing
       drawing = true;
       pen.strokeStyle = "#c8231c";
@@ -44,11 +56,13 @@ export default function Scribble() {
     sheet.addEventListener("pointerdown", down);
     sheet.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
     window.addEventListener("resize", fit);
     return () => {
       sheet.removeEventListener("pointerdown", down);
       sheet.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
       window.removeEventListener("resize", fit);
     };
   }, []);
@@ -61,6 +75,9 @@ export default function Scribble() {
   return (
     <>
       <canvas ref={ref} className="ink" aria-hidden="true" />
+      <button className="pen" aria-pressed={fingerOn} onClick={toggleFinger}>
+        {fingerOn ? "✓ Done, let me scroll" : "✏️ Draw with your finger"}
+      </button>
       {used && <button className="erase" onClick={clear}>Rub it out</button>}
     </>
   );

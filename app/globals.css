@@ -353,3 +353,8 @@ main { overflow-x: clip; }
 .memory .tile.shown { background: #fff; }
 .duel { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; width: 100%; }
 .duel > div { border-top: 4px solid var(--red); padding-top: 0.8rem; }
+
+/* finger drawing button: only on touch screens */
+.pen { display: none; position: relative; margin-top: 1.5rem; font: 700 1.05rem var(--hand), cursive; color: var(--red); background: var(--paper); border: 2px dashed var(--red); border-radius: 99px; padding: 0.5rem 1.1rem; cursor: pointer; }
+.pen[aria-pressed="true"] { background: var(--red); color: #fff; border-style: solid; }
+@media (pointer: coarse) { .pen { display: inline-block; } }
