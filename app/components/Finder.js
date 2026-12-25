@@ -24,7 +24,7 @@ export default function Finder() {
 
   return (
     <section id="finder" className="sheet omr">
-      <p className="code">Q.6 — Fill the bubbles (use a dark finger)</p>
+      <p className="code">Q.7 — Fill the bubbles (use a dark finger)</p>
       <h2>Find your batch.</h2>
 
       <label className="name">

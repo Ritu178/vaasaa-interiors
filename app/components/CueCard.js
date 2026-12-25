@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import VoiceCoach from "./VoiceCoach";
 
 const cards = [
   ["Describe a teacher who helped you.", ["who the teacher was", "what they taught", "how they helped", "why you still remember it"]],
@@ -80,6 +81,10 @@ export default function CueCard() {
           </div>
         </div>
       </div>
+
+      {card !== null && (
+        <VoiceCoach key={card} timeUp={phase === "done"} onStart={() => start("speak")} />
+      )}
     </section>
   );
 }

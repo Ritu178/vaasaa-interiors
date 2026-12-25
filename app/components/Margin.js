@@ -7,6 +7,7 @@ const allStops = [
   ["check"],
   ["courses"],
   ["speak"],
+  ["play"],
   ["finder"],
   ["scores"],
   ["results"],

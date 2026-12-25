@@ -7,6 +7,7 @@ import Finder from "./components/Finder";
 import Essay from "./components/Essay";
 import CueCard from "./components/CueCard";
 import Scribble from "./components/Scribble";
+import Games from "./components/Games";
 import { Logo, Stamp } from "./components/Brand";
 
 export default function Home() {
@@ -25,6 +26,7 @@ export default function Home() {
         <nav>
           <a href="#courses">Courses</a>
           <a href="#check">Test yourself</a>
+          <a href="#play">Games</a>
           <a href="#finder" className="btn small">Find my batch</a>
         </nav>
       </header>
@@ -103,10 +105,12 @@ export default function Home() {
 
         <CueCard />
 
+        <Games />
+
         <Finder />
 
         <section id="scores" className="sheet">
-          <p className="code">Q.7 — Know your score</p>
+          <p className="code">Q.8 — Know your score</p>
           <h2>What does your IELTS band mean?</h2>
           <ol className="bands">
             {bands.map(([band, meaning]) => (
@@ -121,7 +125,7 @@ export default function Home() {
 
         {showResults && (
           <section id="results" className="sheet">
-            <p className="code">Q.8 — Report card</p>
+            <p className="code">Q.9 — Report card</p>
             <h2>Marks our students earned.</h2>
             <table className="report">
               <thead>
@@ -139,7 +143,7 @@ export default function Home() {
         )}
 
         <section id="faq" className="sheet">
-          <p className="code">Q.{showResults ? 9 : 8} — Short answers</p>
+          <p className="code">Q.{showResults ? 10 : 9} — Short answers</p>
           <h2>Questions students ask.</h2>
           <div className="faq">
             {faqs.map(([question, answer]) => (
@@ -152,7 +156,7 @@ export default function Home() {
         </section>
 
         <section id="visit" className="sheet visit">
-          <p className="code">Q.{showResults ? 10 : 9} — Long answer: say hello</p>
+          <p className="code">Q.{showResults ? 11 : 10} — Long answer: say hello</p>
           <h2>
             The next step is <Circled>a hello.</Circled>
           </h2>
